@@ -29,7 +29,10 @@ class G4EPP:
             f"G4EPP pickle file not found in {self.data_path}. Download from "
             f"https://zenodo.org/records/8034275 and place in the data "
             f"path: {pygpi5.model_dir}.")
-        self.D = pickle.load(open(self.data_path, "rb"))
+        # self.D = pickle.load(open(self.data_path, "rb"))
+
+        with open(self.data_path, 'rb') as file:
+            self.D = pickle.load(file)
 
         self.internal_weights = None
         self.internal_flux    = None
